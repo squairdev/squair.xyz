@@ -27,11 +27,123 @@
 body, html, section {
   color: var(--foreground);
   font-family: "neutronic", sans-serif;
-  font-weight: 700;
+  font-weight: 500;
   font-style: normal;
   letter-spacing: 0.0rem;
   scroll-behavior: smooth;
 }
 html{
-  overflow-x:hidden;
+  overflow-y: hidden;
+  background-color: var(--background);
+}
+
+@keyframes ins {
+  0%{
+    opacity: 0;
+  }100%{
+    opacity: 100%;
+  }
+}
+
+@keyframes iconup {
+  0%{
+    opacity: 0;
+    transform: scale(0.9) translateY(75vh);
+  }25%{
+    opacity: 0;
+  }100%{
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+@keyframes bob {
+  0%,100%{
+    translate: 0 0.5rem;
+  }
+  50%{
+    translate: 0 -0.5rem;
+  }
+}
+
+.jump{
+  opacity: 0;
+  animation: iconup 0.8s ease-in-out forwards;
+  transition: all 0.3s;
+  user-select: none;
+}
+.jump>a:hover{
+  scale:1.2;
+}
+.jump>a:active{
+  scale: 0.85;
+}
+
+.flake{
+  opacity: 0;
+  animation: iconup 0.8s ease-in-out forwards;
+  transition: all 0.3s;
+  user-select: none;
+}
+.flake:hover{
+  scale: 1.2;
+}
+.flake:active{
+  scale: 0.85;
+}
+.flake>img{
+  animation: bob 3s ease-in-out infinite;
+  pointer-events: none;
+}
+.flake:hover p{
+  opacity: 100%;
+}
+
+.mica{
+  opacity: 0;
+  animation: iconup 0.8s ease-in-out forwards;
+  animation-delay: 0.05s;
+  transition: all 0.3s;
+}
+.mica:hover{
+  scale: 1.2;
+}
+.mica:active{
+  scale: 0.85;
+}
+.mica>img{
+  animation: bob 3s ease-in-out infinite;
+  animation-delay: -4s;
+}
+
+.kc{
+  opacity: 0;
+  animation: iconup 0.8s ease-in-out forwards;
+  animation-delay: 0.1s;
+  transition: all 0.3s;
+}
+.kc:hover{
+  scale: 1.2;
+}
+.kc:active{
+  scale: 0.85;
+}
+.kc>img{
+  animation: bob 3s ease-in-out infinite;
+  animation-delay: -4.5s;
+}
+
+.bob1{
+  animation: bob 3s ease-in-out infinite;
+}
+.bob2{
+  animation: bob 3s ease-in-out infinite;
+  animation-delay: -4s;
+}
+.bob3{
+  animation: bob 3s ease-in-out infinite;
+  animation-delay: -4.5s;
+}
+.bob4{
+  animation: bob 3s ease-in-out infinite;
+  animation-delay: -5s;
 }

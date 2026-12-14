@@ -1,6 +1,5 @@
 'use client'
-import { useEffect, useState } from 'react';
-import GradientWaves from '../comp/GradientWaves';
+import { useEffect } from 'react';
 
 interface walls {
   name: string;
@@ -18,14 +17,21 @@ async function fetchWalls(): Promise<void> {
     const json: res = await response.json();
     const wallpapers = json.wallpapers;
     const container = document.getElementById('wc');
+    let count = 0.5;
     wallpapers.forEach(wallpaper => {
       const div = document.createElement('div');
-      div.className = 'max-w-[90vw] flex flex-col items-center relative bg-black/25 px-8 py-4 flex flex-col gap-4 group-hover:bg-sky-500/25 transition-all hover:[&>p]:text-white duration-300 no-underline text-white text-center';
-      
+      div.style = `--t:${count}s`
+      div.className = `animate-[ins_var(--t)_ease-in_forwards] max-w-[90vw] flex flex-col items-center relative flex flex-col transition-all hover:[&>p]:text-white duration-300 no-underline text-white text-center hover:scale-102`;
+      count+=0.3
       div.innerHTML = `
-        <h3 class='text-2xl'>${wallpaper.name}</h3>
-        <img class='-mt-2' src="${wallpaper.preview}" alt="${wallpaper.name}" />
-        <a aria-label='${wallpaper.name} Wallpaper by Squair' href="${wallpaper.path}" class='hover:bg-black/40 transition-colors duration-300 bg-black/25 border-2 border-[#3B82F6] p-3 text-xl' download>Download</a>
+        <img class='rounded-[47px]' src="${wallpaper.preview}" alt="${wallpaper.name}" />
+        
+        <a aria-label='${wallpaper.name} Wallpaper by Squair' href="${wallpaper.path}" class='absolute bottom-5 duration-300 bg-slate-500 p-3 text-xl rounded-full w-[90%] shadow-[0px_0px_37px_7px_#1c1c1c] hover:scale-105 active:scale-95' download>
+          <div class='flex justify-between items-center'>
+            <p class='text-[17px] pl-1'>${wallpaper.name}</p>
+            <img src='/arrow.down.circle.png' class='w-[25.5px]'/>
+          </div>
+        </a>
       `;
       
       container?.appendChild(div);
@@ -40,43 +46,16 @@ export default function Home() {
   useEffect(() => {
     fetchWalls();
   }, []);
-  const [z, sz] = useState(0.7);
-  useEffect(()=>{
-    if (window.innerWidth <= 768){
-      sz(0.5)
-    }
-  },[])
   return (
-    <section className="font relative h-screen">
+    <section className="font relative h-screen overflow-y-scroll">
+      <script src='/oneko.js' defer></script>
       <div className="fixed inset-0 z-0 pointer-events-none bg-black w-full h-full">
-        <GradientWaves
-          horizonColor="#3B82F6"
-          waveColor="#ffffff"
-          crestColor="#FFFFFF"
-          speed={0.2}
-          amplitude={1.6}
-          waveScale={0.6}
-          waveRatio={0.9}
-          swell={22.5}
-          turbulence={20}
-          tilt={0.2}
-          zoom={z}
-          height={5.2}
-          fogDepth={15}
-          detail="low"
-          brightness={1}
-          opacity={0.74}
-          mouseInteraction={false}
-          parallaxStrength={0.5}
-          grain={false}
-          grainIntensity={0.05}
-        />
       </div>
-      <section className='z-0 w-full min-h-screen flex flex-col items-center justify-center pt-20 *:z-10'>
-        <p className="font-bold justify-center text-4xl mb-10">My Wallpapers</p>
+      <section className='animate-[ins_0.5s_ease-in_forwards] z-0 w-full min-h-screen flex flex-col items-center justify-center pt-20 *:z-10'>
+        <p className="font-bold justify-center text-4xl mb-5">My Wallpapers</p>
         <div className="justify-center text-xl mb-10 text-center">
-          <p>These wallpapers use the CC BY-NC-ND 4.0 license. See <a aria-label='CC-BY-ND-NC License' href='/wallpapers/LICENSE.txt' target='_blank' className='text-sky-300'>LICENSE.txt</a>.</p>
-          <div className='flex justify-center items-center'>Like my work?<a href='https://ko-fi.com/J3J01FUEGH' target='_blank'><img height='36' className='ml-2 mt-1 border-0 h-[36px]' src='https://storage.ko-fi.com/cdn/kofi5.png?v=6' alt='Buy Me a Coffee at ko-fi.com' /></a>!</div>
+          <p>These wallpapers use the <a aria-label='CC-BY-ND-NC License' href='/wallpapers/LICENSE.txt' target='_blank' className='text-sky-300'>CC BY-NC-ND 4.0 </a>license.</p>
+          <div className='mt-2 flex justify-center items-center'>Like my work?<a href='https://ko-fi.com/J3J01FUEGH' target='_blank'><img height='36' className='ml-2 mt-1 border-0 h-[36px] shadow-[0px_0px_40px_3.5px_#71a2f1] rounded-xl' src='https://storage.ko-fi.com/cdn/kofi5.png?v=6' alt='Buy Me a Coffee at ko-fi.com' /></a>!</div>
         </div>
         <div id='wc' className='pb-24 z-100 grid grid-cols-1 gap-20 sm:grid-cols-2 lg:grid-cols-3 self-center'>
         </div>
