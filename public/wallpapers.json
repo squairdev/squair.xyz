@@ -1,6 +1,11 @@
 {
     "wallpapers": [
         {
+            "name": "Deltarune (Garden of Hopes and Dreams)",
+            "path": "/wallpapers/Deltarune_Garden_of_Hopes_and_Dreams.tendies",
+            "preview": "/gifs/Deltarune_Garden_of_Hopes_and_Dreams.gif"
+        },
+        {
             "name": "Flappy Bird (iOS 26+)",
             "path": "/wallpapers/FlappyBirdV2.tendies",
             "preview": "/gifs/FlappyBirdV2.gif"
