@@ -1,5 +1,5 @@
 'use client'
-import { useEffect } from 'react';
+import { useEffect,useState } from 'react';
 
 interface walls {
   name: string;
@@ -46,6 +46,24 @@ export default function Home() {
   useEffect(() => {
     fetchWalls();
   }, []);
+
+  const[ios,sios]=useState(false);
+  useEffect(()=>{
+    const idevice = /iPad|iPhone/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)
+    sios(idevice);
+  }, []);
+
+  const[pop,spop]=useState<{name:string;url:string}|null>(null);
+  const down=(e: React.MouseEvent<HTMLDivElement>)=>{
+    // not ios downs
+    if (!ios) return;
+    // gets down url 
+    const link = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[download]');
+    if (!link) return;
+
+    e.preventDefault();
+    spop({name:link.querySelector('p')?.textContent??'Wallpaper',url:link.href});
+  };
   return (
     <section className="font relative h-screen overflow-y-scroll">
       <script src='/oneko.js' defer></script>
@@ -57,9 +75,19 @@ export default function Home() {
           <p>These wallpapers use the <a aria-label='CC-BY-ND-NC License' href='/wallpapers/LICENSE.txt' target='_blank' className='text-sky-300'>CC BY-NC-ND 4.0 </a>license.</p>
           <div className='mt-2 flex justify-center items-center'>Like my work?<a href='https://ko-fi.com/J3J01FUEGH' target='_blank'><img height='36' className='ml-2 mt-1 border-0 h-[36px] shadow-[0px_0px_40px_3.5px_#71a2f1] rounded-xl' src='https://storage.ko-fi.com/cdn/kofi5.png?v=6' alt='Buy Me a Coffee at ko-fi.com' /></a>!</div>
         </div>
-        <div id='wc' className='pb-24 z-100 grid grid-cols-1 gap-20 sm:grid-cols-2 lg:grid-cols-3 self-center'>
+        <div id='wc' onClick={down} className='pb-24 z-100 grid grid-cols-1 gap-20 sm:grid-cols-2 lg:grid-cols-3 self-center'>
         </div>
       </section>
+      {pop&&(
+        <div className='fixed inset-0 z-10 flex flex-col items-center justify-center backdrop-blur-xs' onClick={()=>spop(null)}>
+          <div role='dialog' aria-modal='true' aria-label={`Download ${pop.name}`} className='w-full max-w-sm rounded-[47px] bg-[#1c1c1c] p-5 text-white text-center flex flex-col gap-3' onClick={(e)=>e.stopPropagation()}>
+            <p className='text-xl font-bold mb-1'>{pop.name}</p>
+            {/* :3 */}
+            <a href={`flake://download?url=${pop.url}`} onClick={() => spop(null)} className='bg-slate-500 p-3 rounded-full hover:scale-105 active:scale-95 duration-300'>Open in Flake</a>
+            <a href={pop.url} download onClick={() => spop(null)} className='bg-slate-500 p-3 rounded-full hover:scale-105 active:scale-95 duration-300'>Download</a>
+          </div>
+        </div>
+      )}
     </section>
 
 
